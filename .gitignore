@@ -1,0 +1,17 @@
+# Hasil render & media besar — jangan masuk git
+**/output/*
+!**/output/.gitkeep
+*.mp4
+*.mov
+*.avi
+*.mkv
+*.mp3
+*.wav
+*.flac
+*.m4a
+*.webm
+
+# Sistem / editor
+Thumbs.db
+.DS_Store
+~$*
