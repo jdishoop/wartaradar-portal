@@ -902,7 +902,13 @@ function wrmi_payment_admin_menu() {
  * ========================================================= */
 
 function wrmi_payment_private_dir() {
-    $dir = 'D:/xampp/wrmi-private-payments';
+    /*
+     * Folder privat di luar web root (sejajar public_html) agar bukti transfer
+     * tidak dapat diakses langsung lewat HTTP. Dapat diubah lewat konstanta
+     * WRMI_PRIVATE_PAYMENTS_DIR di wp-config.php bila diperlukan.
+     */
+    $default_dir = dirname( untrailingslashit( ABSPATH ) ) . '/wrmi-private-payments';
+    $dir         = defined( 'WRMI_PRIVATE_PAYMENTS_DIR' ) ? WRMI_PRIVATE_PAYMENTS_DIR : $default_dir;
     $root = wp_normalize_path( ABSPATH );
     $normalized = trailingslashit( wp_normalize_path( $dir ) );
 

@@ -84,13 +84,20 @@ node projects/mock-server/smoke-test.js      # 25 cek kontrak (harus semua PASS)
 
 ## Yang belum tercakup (Fase 2 & 3)
 
-- Sumber WordPress sudah diimpor ke `projects/website/wp-content/` (8 plugin custom + tema
-  `wartaradar` aktif dan `warta-radar`); lihat `projects/website/README.md`.
+- Source website live terbaru (backup 25 Des 2026) sudah diimpor ke `projects/website/wp-content/`:
+  7 plugin custom + tema `wartaradar` (route `/app/version`, `/profile`, `/surat-tugas`,
+  `/podcast`, `/reader/*` sudah lengkap). `wartaradar-pilkades` dan tema `warta-radar`
+  sudah dihapus dari live/repo. Lihat `projects/website/README.md`.
 - WordPress lokal siap via Laragon: `.\scripts\setup-website-local.ps1` lalu
-  `.\scripts\start-website-local.ps1` (http://127.0.0.1:8080, admin `localadmin` / `local123`);
-  panduan lengkap di `docs/WEBSITE.md`. Catatan: plugin `wartaradar-media-app` di backup
-  (v1.0.0) lebih lama dari live (banyak route baru seperti `/app/version`, `/profile`,
-  `/surat-tugas`), jadi jangan deploy versi backup menimpa plugin live sebelum source terbaru
-  diambil dari Hostinger.
-- Subdomain staging untuk preview desain + `scripts/deploy-website.ps1` (SFTP/git deploy ke
-  Hostinger) dan CI (GitHub Actions) belum dikerjakan.
+  `.\scripts\start-website-local.ps1` (`http://localhost`, admin `localadmin` / `local123`);
+  setup otomatis memakai backup terbaru di `D:\WARTARADAR\backup website` (dump `.sql.gz`
+  dinormalisasi untuk MySQL, tabel Wordfence dilewati). Panduan lengkap di `docs/WEBSITE.md`.
+- `scripts/deploy-website.ps1` dibuat: validasi PHP lint + paket zip 163 file di
+  `releases/website/` (manifest sha256) dan opsi `-Deploy` via scp/ssh OpenSSH ke
+  `wp-content` hosting. `.github/workflows/ci.yml` dibuat (PHP lint, smoke test mock,
+  paket website, build APK debug).
+- Staging Hostinger aktif di `https://staging.wartaradar.com/` (direktori
+  `domains/wartaradar.com/public_html/staging`), SSH `u161351316@153.92.13.251:65002`
+  dengan key `wartaradar-deploy`. `deploy-website.ps1 -Deploy` sudah diuji ke staging
+  (163 file, sha256 cocok); detail di `docs/WEBSITE.md`.
+- Sisa: push repo ke remote GitHub agar CI aktif (remote git sekarang masih lokal).

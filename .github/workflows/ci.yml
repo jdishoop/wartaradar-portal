@@ -1,0 +1,102 @@
+name: CI
+
+on:
+  push:
+  pull_request:
+
+jobs:
+  website:
+    name: Website lint, mock test & package
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: shivammathur/setup-php@v2
+        with:
+          php-version: '8.3'
+          coverage: none
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '20'
+
+      - name: PHP lint (projects/website)
+        run: |
+          find projects/website/wp-content -name '*.php' -print0 | xargs -0 -n1 php -l
+
+      - name: PowerShell scripts ASCII-only & syntax
+        run: |
+          python3 - <<'PY'
+          from pathlib import Path
+          import sys
+          bad = []
+          for p in sorted(Path('scripts').glob('*.ps1')):
+              data = p.read_bytes()
+              if any(b > 127 for b in data):
+                  bad.append(f'{p}: non-ASCII byte')
+          if bad:
+              print('\n'.join(bad))
+              sys.exit(1)
+          print('scripts/*.ps1 ASCII OK')
+          PY
+          pwsh -NoProfile -Command "
+            \$ErrorActionPreference='Stop';
+            Get-ChildItem scripts/*.ps1 | ForEach-Object {
+              \$t=\$null; \$e=\$null;
+              [System.Management.Automation.Language.Parser]::ParseFile(\$_.FullName, [ref]\$t, [ref]\$e) | Out-Null;
+              if (\$e.Count) { \$e | ForEach-Object { Write-Error \$_.Message }; exit 1 }
+            };
+            Write-Host 'scripts/*.ps1 parse OK'"
+
+      - name: Mock server smoke test
+        run: |
+          node projects/mock-server/server.js > /tmp/mock.log 2>&1 &
+          MOCK_PID=$!
+          for i in $(seq 1 40); do
+            if curl -fsS http://localhost:3000/health > /dev/null 2>&1; then break; fi
+            sleep 0.25
+          done
+          node projects/mock-server/smoke-test.js
+          kill $MOCK_PID
+
+      - name: Package website (dry run)
+        run: pwsh -NoProfile -File scripts/deploy-website.ps1
+
+      - name: Upload website package artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: website-package
+          path: |
+            releases/website/*.zip
+            releases/website/*.json
+          if-no-files-found: error
+          retention-days: 14
+
+  android-debug:
+    name: Android debug build
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: '17'
+
+      - uses: gradle/actions/setup-gradle@v4
+        with:
+          gradle-version: '8.9'
+
+      - name: Build debug APK
+        working-directory: projects/wartaradar
+        run: |
+          chmod +x gradlew
+          ./gradlew assembleDebug --no-daemon
+
+      - name: Upload debug APK
+        uses: actions/upload-artifact@v4
+        with:
+          name: wartaradar-debug-apk
+          path: projects/wartaradar/app/build/outputs/apk/debug/app-debug.apk
+          if-no-files-found: error
+          retention-days: 14

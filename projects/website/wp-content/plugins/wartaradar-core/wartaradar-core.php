@@ -3,7 +3,7 @@
  * Plugin Name: WartaRadar Core
  * Plugin URI: https://wartaradar.com
  * Description: Mesin inti internal WartaRadar untuk role, workflow, metadata jurnal, dan Podcast.
- * Version: 1.4.3
+ * Version: 1.4.4
  * Author: WartaRadar
  * Author URI: https://wartaradar.com
  * Text Domain: wartaradar-core
@@ -17,7 +17,7 @@ if ( ! defined( 'ABSPATH' ) ) {
  * CORE CONSTANTS
  * ========================================================= */
 
-define( 'WARTARADAR_CORE_VERSION', '1.4.3' );
+define( 'WARTARADAR_CORE_VERSION', '1.4.4' );
 define( 'WARTARADAR_CORE_FILE', __FILE__ );
 define( 'WARTARADAR_CORE_PATH', plugin_dir_path( __FILE__ ) );
 define( 'WARTARADAR_CORE_URL', plugin_dir_url( __FILE__ ) );
@@ -90,6 +90,62 @@ function wartaradar_core_get_editor_forbidden_delete_capabilities() {
         'delete_published_posts',
         'delete_private_posts',
     );
+}
+
+/**
+ * Capability Redaktur.
+ *
+ * Redaktur dapat mengelola artikel, media, podcast, dan Surat Tugas.
+ * Penghapusan konten yang sudah terbit sengaja ditolak.
+ */
+function wartaradar_core_get_redaktur_capabilities() {
+
+    return array(
+        'read'                         => true,
+        'edit_posts'                   => true,
+        'edit_others_posts'            => true,
+        'edit_published_posts'         => true,
+        'publish_posts'                => true,
+        'read_private_posts'           => true,
+        'upload_files'                 => true,
+        'delete_posts'                 => true,
+        'delete_others_posts'          => false,
+        'delete_published_posts'       => false,
+        'delete_private_posts'         => false,
+        'wartaradar_manage_podcasts'  => true,
+        'wartaradar_publish_podcasts' => true,
+        'wartaradar_manage_surat_tugas' => true,
+    );
+}
+
+/**
+ * Sinkronisasi role Redaktur.
+ */
+function wartaradar_core_sync_redaktur_role() {
+
+    $role = get_role( 'redaktur' );
+
+    if ( ! $role ) {
+        add_role(
+            'redaktur',
+            'Redaktur',
+            wartaradar_core_get_redaktur_capabilities()
+        );
+
+        $role = get_role( 'redaktur' );
+    }
+
+    if ( ! $role ) {
+        return;
+    }
+
+    foreach ( wartaradar_core_get_redaktur_capabilities() as $capability => $grant ) {
+        if ( $grant ) {
+            $role->add_cap( $capability );
+        } else {
+            $role->remove_cap( $capability );
+        }
+    }
 }
 
 /**
@@ -379,6 +435,7 @@ function wartaradar_core_initialize_roles() {
 
     wartaradar_core_sync_jurnalis_role();
     wartaradar_core_sync_editor_role();
+    wartaradar_core_sync_redaktur_role();
     wartaradar_core_sync_podcaster_role();
     wartaradar_core_sync_pengendali_keuangan_role();
     wartaradar_core_sync_administrator_podcast_capabilities();

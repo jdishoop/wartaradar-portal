@@ -29,6 +29,69 @@
 
         root.setAttribute('data-wr-media-ready', '1');
 
+        /*
+         * Kartu Video memutar file asli di halaman ini. Tidak ada navigasi
+         * ke artikel; video dibuat setelah tombol play ditekan agar ringan.
+         */
+        Array.prototype.slice.call(root.querySelectorAll('[data-wr-video-play]'))
+            .forEach(function (trigger) {
+                trigger.addEventListener('click', function (event) {
+                    event.preventDefault();
+                    event.stopPropagation();
+
+                    var source = trigger.getAttribute('data-video-src');
+                    var media = trigger.querySelector('.wr-media-card__media');
+
+                    if (!source || !media) {
+                        return;
+                    }
+
+                    var existingVideo = media.querySelector('.wr-media-card__video');
+
+                    if (existingVideo) {
+                        if (existingVideo.paused) {
+                            existingVideo.play().catch(function () {
+                                /* Controls tetap tersedia bila browser menahan autoplay. */
+                            });
+                        } else {
+                            existingVideo.pause();
+                        }
+
+                        return;
+                    }
+
+                    var video = document.createElement('video');
+                    video.className = 'wr-media-card__video';
+                    video.src = source;
+                    video.controls = true;
+                    video.autoplay = true;
+                    video.playsInline = true;
+                    video.setAttribute('preload', 'metadata');
+
+                    var poster = trigger.getAttribute('data-video-poster');
+                    if (poster) {
+                        video.poster = poster;
+                    }
+
+                    media.querySelectorAll('img, .wr-media-card__fallback')
+                        .forEach(function (element) {
+                            element.style.display = 'none';
+                        });
+
+                    media.insertBefore(video, media.firstChild);
+                    trigger.classList.add('is-playing');
+
+                    var playIcon = trigger.querySelector('.wr-media-card__play');
+                    if (playIcon) {
+                        playIcon.style.display = 'none';
+                    }
+
+                    video.play().catch(function () {
+                        /* Browser dapat menunggu interaksi lanjutan; controls tetap tersedia. */
+                    });
+                });
+            });
+
         var buttons = Array.prototype.slice.call(root.querySelectorAll('[data-media-to]'));
         var prevBtn = root.querySelector('[data-media-prev]');
         var nextBtn = root.querySelector('[data-media-next]');

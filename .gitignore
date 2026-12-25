@@ -26,3 +26,6 @@ keystore.properties
 
 # Log runtime
 *.log
+
+# Paket deploy website (dibuat ulang oleh scripts/deploy-website.ps1)
+releases/website/

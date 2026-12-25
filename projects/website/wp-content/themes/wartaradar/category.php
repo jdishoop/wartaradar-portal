@@ -43,6 +43,23 @@ $category_title = single_cat_title( '', false );
 
 		</header>
 
+		<?php if ( is_category( 'video' ) ) : ?>
+
+			<section class="wr-video-archive" aria-label="Video">
+				<?php wartaradar_render_media_carousel( 'video', 'Video', 'video' ); ?>
+			</section>
+
+			<?php wartaradar_render_ad_slot( 'video', 'wr-ad-slot--banner' ); ?>
+
+		</div>
+
+		</main>
+
+		<?php get_footer(); ?>
+		<?php exit; ?>
+
+		<?php endif; ?>
+
 
 		<div class="wr-content-grid">
 

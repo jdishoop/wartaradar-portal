@@ -62,19 +62,6 @@ add_action(
 
 require_once get_theme_file_path( 'includes/share.php' );
 
-// Widget Quick Count Pilkades (REST: wr-pilkades/v1/quick-count).
-require_once get_theme_file_path( 'includes/quick-count.php' );
-
-// Dashboard petugas pencatat hasil TPS Pilkades (REST: wr-pilkades/v1/my-dashboard).
-require_once get_theme_file_path( 'includes/pilkades-dashboard.php' );
-
-// Filter wilayah Kabupaten Subang untuk quick count Pilkades (kecamatan + desa).
-require_once get_theme_file_path( 'includes/wilayah.php' );
-
-// Tombol mengambang menuju halaman quick count Pilkades.
-require_once get_theme_file_path( 'includes/floating-quick-count.php' );
-
-
 /* =========================================================
  * LOAD STYLE
  * ========================================================= */
@@ -231,6 +218,63 @@ function wartaradar_get_podcast_video_embed( $post ) {
     $embed = wp_oembed_get( $matches[0] );
 
     return $embed ? $embed : '';
+}
+
+/**
+ * Mengambil URL file video yang dirilis di dalam artikel.
+ *
+ * Mendukung blok/video HTML5, shortcode wr_player, attachment video
+ * yang menjadi child artikel, dan URL file video langsung di konten.
+ *
+ * @param int|WP_Post $post Post artikel.
+ * @return string URL video langsung atau string kosong.
+ */
+function wartaradar_get_article_video_url( $post ) {
+    $post = get_post( $post );
+
+    if ( ! $post ) {
+        return '';
+    }
+
+    $content = (string) $post->post_content;
+    $url     = '';
+
+    if ( preg_match( '/<video\b[^>]*\bsrc=["\']([^"\']+)["\']/i', $content, $matches ) ) {
+        $url = $matches[1];
+    } elseif ( preg_match( '/<source\b[^>]*\bsrc=["\']([^"\']+)["\']/i', $content, $matches ) ) {
+        $url = $matches[1];
+    } elseif ( preg_match( '/\[wr_player\b[^\]]*\bsrc=["\']?([^"\'\s\]]+)/i', $content, $matches ) ) {
+        $url = $matches[1];
+    } elseif ( preg_match( '#https?://[^\s"\'<>]+\.(?:mp4|webm|ogg|ogv|m4v)(?:\?[^\s"\'<>]*)?#i', $content, $matches ) ) {
+        $url = $matches[0];
+    }
+
+    if ( '' !== trim( $url ) ) {
+        return esc_url_raw( html_entity_decode( $url, ENT_QUOTES, get_bloginfo( 'charset' ) ) );
+    }
+
+    $attachments = get_children(
+        array(
+            'post_parent'    => $post->ID,
+            'post_type'      => 'attachment',
+            'post_mime_type' => 'video',
+            'post_status'    => 'inherit',
+            'numberposts'    => 1,
+            'orderby'        => 'menu_order ID',
+            'order'          => 'ASC',
+        )
+    );
+
+    if ( ! empty( $attachments ) ) {
+        $attachment = reset( $attachments );
+        $attachment_url = wp_get_attachment_url( $attachment->ID );
+
+        if ( $attachment_url ) {
+            return esc_url_raw( $attachment_url );
+        }
+    }
+
+    return '';
 }
 
 
@@ -1263,15 +1307,35 @@ function wartaradar_render_media_carousel( $category_slug, $label, $type = 'foto
                             'medium_large',
                             'lazy'
                         );
+                        $media_video_url = 'video' === $type
+                            ? wartaradar_get_article_video_url( $media_post )
+                            : '';
+                        $media_poster_url = get_the_post_thumbnail_url(
+                            $media_post->ID,
+                            'medium_large'
+                        );
                         ?>
 
                         <article class="wr-media-card wr-media-card--<?php echo esc_attr( $type ); ?>">
 
-                            <a
-                                class="wr-media-card__link"
-                                href="<?php the_permalink(); ?>"
-                                aria-label="<?php the_title_attribute(); ?>"
-                            >
+                            <?php if ( 'video' === $type && '' !== $media_video_url ) : ?>
+                                <button
+                                    type="button"
+                                    class="wr-media-card__link wr-media-card__video-trigger"
+                                    data-wr-video-play
+                                    data-video-src="<?php echo esc_url( $media_video_url ); ?>"
+                                    <?php if ( $media_poster_url ) : ?>
+                                        data-video-poster="<?php echo esc_url( $media_poster_url ); ?>"
+                                    <?php endif; ?>
+                                    aria-label="<?php echo esc_attr( 'Putar video: ' . get_the_title( $media_post ) ); ?>"
+                                >
+                            <?php else : ?>
+                                <a
+                                    class="wr-media-card__link"
+                                    href="<?php the_permalink(); ?>"
+                                    aria-label="<?php the_title_attribute(); ?>"
+                                >
+                            <?php endif; ?>
 
                                 <span class="wr-media-card__media">
 
@@ -1319,7 +1383,11 @@ function wartaradar_render_media_carousel( $category_slug, $label, $type = 'foto
 
                                 </span>
 
-                            </a>
+                            <?php if ( 'video' === $type && '' !== $media_video_url ) : ?>
+                                </button>
+                            <?php else : ?>
+                                </a>
+                            <?php endif; ?>
 
                         </article>
 

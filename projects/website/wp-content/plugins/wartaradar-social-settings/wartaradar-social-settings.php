@@ -117,13 +117,8 @@ add_action( 'rest_api_init', 'wrss_register_routes' );
 
 function wrss_admin_permission() {
     if ( ! current_user_can( 'manage_options' ) ) {
-        return new WP_Error(
-            'wrss_forbidden',
-            'Hanya Administrator yang dapat mengubah tautan saluran resmi.',
-            array( 'status' => 403 )
-        );
+        return false;
     }
-
     return true;
 }
 

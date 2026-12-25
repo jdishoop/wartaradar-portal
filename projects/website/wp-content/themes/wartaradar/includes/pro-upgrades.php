@@ -247,14 +247,22 @@ add_filter( 'xmlrpc_enabled', '__return_false' );
 
 // Limit login attempts (basic)
 add_action( 'wp_login_failed', function( $username ) {
+    // Request REST (mis. login aplikasi Android) punya rate limit sendiri di plugin
+    // WartaRadar Media App dan harus mengembalikan JSON, bukan wp_die() HTML 500.
+    $is_rest = ( defined( 'REST_REQUEST' ) && REST_REQUEST )
+        || ( function_exists( 'wp_is_serving_rest_request' ) && wp_is_serving_rest_request() )
+        || ( isset( $_SERVER['REQUEST_URI'] ) && false !== strpos( (string) $_SERVER['REQUEST_URI'], '/wp-json/' ) );
+    if ( $is_rest ) {
+        return;
+    }
+
     $key = 'wr_login_attempts_' . md5( $username );
-    $attempts = get_transient( $key );
-    $attempts = $attempts ? intval( $attempts ) + 1 : 1;
+    $attempts = (int) get_transient( $key );
+    $attempts = $attempts + 1;
+    set_transient( $key, $attempts, HOUR_IN_SECONDS );
     if ( $attempts >= 5 ) {
-        set_transient( $key, $attempts, HOUR_IN_SECONDS );
         wp_die( 'Terlalu banyak percobaan login. Coba lagi dalam 1 jam.' );
     }
-    set_transient( $key, $attempts, HOUR_IN_SECONDS );
 });
 
 /* =========================================================

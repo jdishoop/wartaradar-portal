@@ -258,6 +258,12 @@ $wr_footer_email = $wr_footer_region( 'footer-email' );
                             </a>
                         </li>
 
+                        <li>
+                            <a href="<?php echo esc_url( get_permalink( get_page_by_path( 'lowongan-kerja' ) ) ?: home_url( '/lowongan-kerja/' ) ); ?>">
+                                Lowongan Kerja
+                            </a>
+                        </li>
+
                     </ul>
 
                 </div>

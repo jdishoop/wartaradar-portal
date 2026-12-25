@@ -1,4 +1,4 @@
-﻿<?php
+<?php
 /**
  * Plugin Name: WartaRadar Manajemen Iklan
  * Plugin URI: https://wartaradar.com

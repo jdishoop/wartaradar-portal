@@ -386,33 +386,25 @@ if ( ! defined( 'ABSPATH' ) ) {
 
                     </div>
 
-                    <!-- =================================================
-                         TOMBOL DRAWER
-                         ================================================= -->
-
-                    <button
-                        type="button"
-                        class="wr-drawer-toggle"
-                        id="wr-drawer-toggle"
-                        aria-label="Buka menu Media dan Layanan"
-                        aria-controls="wr-side-drawer"
-                        aria-expanded="false"
+                    <!-- Tautan langsung Podcast menggantikan drawer menu. -->
+                    <a
+                        class="wr-podcast-link"
+                        href="<?php echo esc_url( home_url( '/#podcast' ) ); ?>"
+                        aria-label="Buka Podcast"
                     >
-
-                        <span
-                            class="wr-drawer-toggle-icon"
+                        <svg
+                            class="wr-podcast-link-icon"
+                            viewBox="0 0 24 24"
                             aria-hidden="true"
+                            focusable="false"
                         >
-                            <span></span>
-                            <span></span>
-                            <span></span>
-                        </span>
-
-                        <span class="wr-drawer-toggle-text">
-                            MENU
-                        </span>
-
-                    </button>
+                            <path d="M12 3a5 5 0 0 0-5 5v4a5 5 0 0 0 10 0V8a5 5 0 0 0-5-5Z"></path>
+                            <path d="M4 11v1a8 8 0 0 0 16 0v-1"></path>
+                            <path d="M12 20v-3"></path>
+                            <path d="M8 21h8"></path>
+                        </svg>
+                        <span>Podcast</span>
+                    </a>
 
                 </div>
 
@@ -665,6 +657,7 @@ foreach ( $media_categories as $slug => $label ) :
                     $service_pages = array(
                         'pasang-iklan'            => 'Pasang Iklan',
                         'kerja-sama-media'       => 'Kerja Sama Media',
+                        'lowongan-kerja'          => 'Lowongan Kerja',
                         'kontak'                  => 'Kontak',
                         'tentang-kami'            => 'Tentang Kami',
                         'redaksi'                 => 'Redaksi',

@@ -64,11 +64,7 @@ function wrfe_get_regions() {
 
 function wrfe_admin_permission() {
     if ( ! current_user_can( 'manage_options' ) ) {
-        return new WP_Error(
-            'wrfe_forbidden',
-            'Hanya Administrator yang dapat mengubah konten ini.',
-            array( 'status' => 403 )
-        );
+        return false;
     }
     return true;
 }

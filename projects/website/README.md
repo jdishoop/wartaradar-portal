@@ -1,59 +1,85 @@
 # Website WartaRadar (WordPress)
 
 Source code plugin & tema custom website **wartaradar.com** yang diimpor dari backup
-Hostinger (backup 19 Des 2026) agar perubahan desain dan logika website bisa dilacak
+Hostinger terbaru (25 Des 2026) agar perubahan desain dan logika website bisa dilacak
 di git dan di-deploy dari repo.
 
 ## Isi
 
 ```
 wp-content/
-├── plugins/
-│   ├── wartaradar-media-app/        # REST API aplikasi Android (/wp-json/wartaradar/v1)
-│   ├── wartaradar-core/             # Role, workflow, metadata jurnal, podcast
-│   ├── wartaradar-manajemen-jurnal/ # Dashboard editor/jurnalis
-│   ├── wartaradar-manajemen-iklan/  # Manajemen iklan, campaign, invoice
-│   ├── wartaradar-pilkades/         # Pilkades & quick count
-│   ├── wartaradar-footer-editor/
-│   ├── wartaradar-social-settings/
-│   └── warta-radar-article-layout/
-└── themes/
-    ├── wartaradar/                  # Tema AKTIF (v1.4.2)
-    └── warta-radar/                 # Tema lama (React + Tailwind, tidak aktif)
+  plugins/
+    warta-radar-article-layout/   # Layout artikel & pengaturan editorial
+    wartaradar-core/              # Role, workflow, metadata jurnal, podcast (v1.4.4)
+    wartaradar-footer-editor/     # Editor footer & halaman inline
+    wartaradar-manajemen-iklan/   # Manajemen iklan, campaign, invoice, pembayaran (v1.1.0)
+    wartaradar-manajemen-jurnal/  # Dashboard editor/jurnalis
+    wartaradar-media-app/         # REST API aplikasi Android (/wp-json/wartaradar/v1)
+    wartaradar-social-settings/   # Pengaturan sosial media
+  themes/
+    wartaradar/                   # Tema AKTIF (v1.4.2)
 ```
 
-- 99 file, total ±3,1 MB; isi identik dengan backup (sudah diverifikasi SHA-256).
-- Namespace REST untuk aplikasi Android ada di `wartaradar-media-app`
-  (`wartaradar/v1`), sumber dari `wp-json/wartaradar/v1/*`.
+- 163 file, total 4.034.552 byte (~3,85 MB); isi identik dengan backup (diverifikasi SHA-256).
+- `wartaradar-media-app` berisi 92 file: REST API (`wartaradar-media-app.php`) + `includes/`
+  (`class-wr-surat-tugas.php`, `class-wr-id-card.php`, `class-wr-google-drive.php`) + aset
+  barcode & kartu jurnalis.
+
+### Perubahan dibanding backup 19 Des 2026
+
+- `wartaradar-media-app` diperbarui drastis (sebelumnya hanya 1 file v1.0.0) dan kini punya
+  route `/app/version`, `/profile`, `/profile/id-card`, `/surat-tugas`,
+  `/surat-tugas/(id)/pdf`, `/podcast`, `/podcast/series`, `/reader/posts`,
+  `/reader/posts/(id)`, `/reader/online`, `/posts/(id)/delete`, dll.
+- `wartaradar-core` (1.4.3 -> 1.4.4), `wartaradar-footer-editor`,
+  `wartaradar-manajemen-iklan` (`wrmi-payment.php`), `wartaradar-social-settings`,
+  dan tema `wartaradar` (header, footer, functions, style, category, pro-upgrades,
+  media-carousel, plus `page-lowongan-kerja.php`) ikut diperbarui.
+- **Dihapus dari repo** karena sudah tidak ada di website live: plugin
+  `wartaradar-pilkades` dan tema lama `warta-radar` (termasuk aset/halaman pilkades &
+  quick-count di tema `wartaradar`).
 
 ## Yang tidak diimpor (sengaja)
 
 - `wp-config.php` dan dump database SQL (berisi kredensial rahasia).
-- `wp-content/uploads/` (media besar; bisa diekstrak ulang dari arsip bila perlu).
-- Core WordPress (pakai `wordpress-7.2-id_ID.zip` dari backup).
-- Plugin Hostinger, `wordpress-importer`, serta tema bawaan/Hostinger.
+- `wp-content/uploads/` (media besar; dapat diekstrak ulang dari arsip backup bila perlu).
+- Core WordPress (diambil dari arsip backup saat setup lokal).
+- Plugin Hostinger (`hostinger`, `hostinger-ai-assistant`, `hostinger-easy-onboarding`,
+  `hostinger-reach`), plugin keamanan/log (`wordfence`, `two-factor`), `wordpress-importer`,
+  serta tema bawaan/Hostinger.
 
 ## Lokasi arsip asli
 
-`D:\WARTARADAR\WEBSITE\`:
+`D:\WARTARADAR\backup website\` (backup 25 Des 2026):
 
-- `u161351316.wartaradar-com.20261219193808.tar.gz` — arsip lengkap file website (±656 MB)
-- `u161351316_z7AV0.wartaradar-com.20261219193808.sql\...sql` — dump database (±7 MB)
-- `wordpress-7.2-id_ID.zip` — paket WordPress 7.2
+- `u161351316.wartaradar-com.20261225111936.tar.gz` - arsip lengkap file website (±728 MB)
+- `u161351316_z7AV0.wartaradar-com.20261225111936.sql.gz` - dump database (±0,9 MB,
+  diekstrak ±8 MB)
+
+Arsip backup lama (`D:\WARTARADAR\WEBSITE`) sudah tidak ada.
 
 ## WordPress lokal
 
-Panduan menjalankan WordPress lokal (Laragon + dump backup + source di repo) ada di
-`docs\WEBSITE.md`:
+Panduan menjalankan WordPress lokal (Laragon + dump backup terbaru + source di repo) ada
+di `docs\WEBSITE.md`:
 
 ```powershell
 .\scripts\setup-website-local.ps1
 .\scripts\start-website-local.ps1
-# http://127.0.0.1:8080  (wp-admin: localadmin / local123)
+# http://localhost  (wp-admin: localadmin / local123)
 ```
+
+## Paket & deploy
+
+```powershell
+.\scripts\deploy-website.ps1            # paket zip di releases/website/
+.\scripts\deploy-website.ps1 -Deploy ... # upload + ekstrak via scp/ssh
+```
+
+Panduan parameter & staging ada di `docs\WEBSITE.md`. CI ada di `.github/workflows/ci.yml`.
 
 ## Belum dikerjakan (Fase 2)
 
-- Ambil source plugin live terbaru dari Hostinger (backup 19 Des belum memuat route
-  `/app/version`, `/profile`, `/surat-tugas`, `/podcast`, `/reader/*`).
-- Subdomain staging + `scripts/deploy-website.ps1` (SFTP/git deploy ke Hostinger) dan CI.
+- Remote GitHub (saat ini remote git masih lokal) agar CI aktif.
+- Staging sudah aktif di `https://staging.wartaradar.com/` dan deploy sudah diuji;
+  detail SSH & perintah ada di `docs\WEBSITE.md`.

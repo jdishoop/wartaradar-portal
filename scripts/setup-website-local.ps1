@@ -7,8 +7,9 @@ param(
     [string]$DbHost = '127.0.0.1',
     [int]$DbPort = 3306,
     [string]$LaragonRoot = 'C:\laragon',
-    [string]$WordPressZip = 'D:\WARTARADAR\WEBSITE\wordpress-7.2-id_ID.zip',
-    [string]$SqlDump = 'D:\WARTARADAR\WEBSITE\u161351316_z7AV0.wartaradar-com.20261219193808.sql\u161351316_z7AV0.sql',
+    [string]$BackupDir = 'D:\WARTARADAR\backup website',
+    [string]$WordPressZip = '',
+    [string]$SqlDump = '',
     [string]$AdminUser = 'localadmin',
     [string]$AdminPass = 'local123',
     [string]$AdminEmail = 'localadmin@wartaradar.local',
@@ -154,6 +155,54 @@ function Invoke-Wp {
     }
 }
 
+function Expand-GzipFile {
+    param([string]$Path)
+    if ($Path -notmatch '\.gz$') { return $Path }
+    $outDir = Join-Path $logDir 'sql'
+    New-Item -ItemType Directory -Force -Path $outDir | Out-Null
+    $outPath = Join-Path $outDir ([System.IO.Path]::GetFileNameWithoutExtension($Path))
+    $in = [System.IO.File]::OpenRead($Path)
+    try {
+        $out = [System.IO.File]::Create($outPath)
+        try {
+            $gz = New-Object System.IO.Compression.GZipStream($in, [System.IO.Compression.CompressionMode]::Decompress)
+            try { $gz.CopyTo($out) } finally { $gz.Dispose() }
+        } finally { $out.Dispose() }
+    } finally { $in.Dispose() }
+    return $outPath
+}
+
+function Resolve-SqlDumpPath {
+    if ($SqlDump) {
+        if (-not (Test-Path -LiteralPath $SqlDump)) { throw "Dump SQL tidak ditemukan: $SqlDump" }
+        return (Expand-GzipFile -Path $SqlDump)
+    }
+    if (-not (Test-Path -LiteralPath $BackupDir)) { throw "Folder backup tidak ditemukan: $BackupDir" }
+    $candidate = Get-ChildItem -LiteralPath $BackupDir -File -ErrorAction SilentlyContinue |
+        Where-Object { $_.Name -match '\.sql(\.gz)?$' } | Sort-Object LastWriteTime -Descending | Select-Object -First 1
+    if (-not $candidate) { throw "Tidak ada file .sql/.sql.gz di $BackupDir" }
+    Write-Host "[db] Backup SQL terbaru: $($candidate.Name)"
+    return (Expand-GzipFile -Path $candidate.FullName)
+}
+
+function Convert-SqlCollation {
+    param([string]$Path)
+    # Baca sebagai Latin-1 agar byte biner di dump (mis. kolom binary Wordfence) tidak berubah.
+    $latin1 = [System.Text.Encoding]::GetEncoding(28591)
+    $text = $latin1.GetString([System.IO.File]::ReadAllBytes($Path))
+    # MariaDB 11+ UCA1400 collations tidak dikenal MySQL 8.x -> petakan ke UCA 5.2.0.
+    $fixed = [regex]::Replace($text, 'utf8mb3_uca1400_[a-z0-9_]+', 'utf8mb3_unicode_520_ci')
+    $fixed = [regex]::Replace($fixed, 'utf8mb4_uca1400_[a-z0-9_]+', 'utf8mb4_unicode_520_ci')
+    # Tabel Wordfence (log keamanan) berisi data biner yang rusak saat diekspor Hostinger;
+    # plugin Wordfence tidak dipakai di lokal, jadi blok tabel wp_wf* dilewati.
+    $fixed = [regex]::Replace($fixed, '(?s)--\r?\n-- Table structure for table `wp_wf[^`]*`.*?(?=--\r?\n-- Table structure for table |--\r?\n-- Dumping routines)', '')
+    if ($fixed -eq $text) { return $Path }
+    $outPath = Join-Path (Split-Path -Parent $Path) ([System.IO.Path]::GetFileNameWithoutExtension($Path) + '.mysql.sql')
+    [System.IO.File]::WriteAllBytes($outPath, $latin1.GetBytes($fixed))
+    Write-Host "[db] Menyesuaikan dump untuk MySQL (collation + lewati tabel Wordfence): $(Split-Path -Leaf $outPath)"
+    return $outPath
+}
+
 function Sync-WebsiteSource {
     New-Item -ItemType Directory -Force -Path (Join-Path $SitePath 'wp-content\plugins'), (Join-Path $SitePath 'wp-content\themes'), (Join-Path $SitePath 'wp-content\uploads') | Out-Null
     $dirs = @('plugins', 'themes')
@@ -185,10 +234,18 @@ if ($SyncOnly) {
 }
 
 if (-not (Test-Path -LiteralPath (Join-Path $SitePath 'wp-settings.php'))) {
-    if (-not (Test-Path -LiteralPath $WordPressZip)) { throw "Zip WordPress tidak ditemukan: $WordPressZip" }
-    Write-Host "[wp] Mengekstrak WordPress core ke $SitePath ..."
-    & tar.exe -xf $WordPressZip -C $SitePath --strip-components=1
-    if ($LASTEXITCODE -ne 0 -or -not (Test-Path -LiteralPath (Join-Path $SitePath 'wp-settings.php'))) {
+    if ($WordPressZip -and (Test-Path -LiteralPath $WordPressZip)) {
+        Write-Host "[wp] Mengekstrak WordPress core ke $SitePath ..."
+        & tar.exe -xf $WordPressZip -C $SitePath --strip-components=1
+    } else {
+        $tarBackup = Get-ChildItem -LiteralPath $BackupDir -Filter '*.tar.gz' -File -ErrorAction SilentlyContinue |
+            Sort-Object LastWriteTime -Descending | Select-Object -First 1
+        if (-not $tarBackup) { throw "WordPress core belum ada dan zip WordPress tidak ditemukan. Berikan -WordPressZip atau siapkan backup .tar.gz di $BackupDir." }
+        Write-Host "[wp] Mengekstrak WordPress core dari $($tarBackup.Name) ..."
+        & tar.exe -xf $tarBackup.FullName -C $SitePath --strip-components=4 --exclude '*/wp-content/*' 'domains/wartaradar.com/public_html'
+        New-Item -ItemType Directory -Force -Path (Join-Path $SitePath 'wp-content') | Out-Null
+    }
+    if (-not (Test-Path -LiteralPath (Join-Path $SitePath 'wp-settings.php'))) {
         throw 'Gagal mengekstrak WordPress core.'
     }
 }
@@ -204,14 +261,8 @@ Write-Host '[wp] Source plugin & tema WartaRadar disalin ke wp-content.'
 
 Start-MySqlIfNeeded
 
-$sqlPath = $SqlDump.Replace('\', '/')
-if (-not (Test-Path -LiteralPath $SqlDump)) {
-    # Cari file .sql di folder backup bila nama folder berbeda.
-    $backupRoot = Split-Path -Parent (Split-Path -Parent $SqlDump)
-    $candidate = Get-ChildItem -Path $backupRoot -Recurse -Filter '*.sql' -File -ErrorAction SilentlyContinue | Where-Object { $_.Length -gt 1MB } | Select-Object -First 1
-    if ($candidate) { $SqlDump = $candidate.FullName; $sqlPath = $SqlDump.Replace('\', '/') }
-    else { throw "Dump SQL tidak ditemukan: $SqlDump" }
-}
+$SqlDump = Resolve-SqlDumpPath
+$SqlDump = Convert-SqlCollation -Path $SqlDump
 
 if ($DbPass) { $env:MYSQL_PWD = $DbPass } else { Remove-Item Env:\MYSQL_PWD -ErrorAction SilentlyContinue }
 $mysqlArgs = @("--host=$DbHost", "--port=$DbPort", "--user=$DbUser", '--default-character-set=utf8mb4', '--max_allowed_packet=512M')
