@@ -76,10 +76,13 @@ di `docs\WEBSITE.md`:
 .\scripts\deploy-website.ps1 -Deploy ... # upload + ekstrak via scp/ssh
 ```
 
-Panduan parameter & staging ada di `docs\WEBSITE.md`. CI ada di `.github/workflows/ci.yml`.
+Panduan parameter, staging & produksi ada di `docs\WEBSITE.md`. CI ada di
+`.github/workflows/ci.yml` (repo GitHub `jdishoop/wartaradar-portal`, branch
+`wartaradar-website`).
 
-## Belum dikerjakan (Fase 2)
+## Status deploy
 
-- Remote GitHub (saat ini remote git masih lokal) agar CI aktif.
-- Staging sudah aktif di `https://staging.wartaradar.com/` dan deploy sudah diuji;
-  detail SSH & perintah ada di `docs\WEBSITE.md`.
+- Staging: `https://staging.wartaradar.com/` - aktif & sudah di-deploy.
+- Produksi: `https://wartaradar.com/` - sudah di-deploy 25 Des 2026 setelah backup
+  plugin/tema live di `/home/u161351316/backups/`.
+- Belum: ekstrak uploads ke WordPress lokal untuk preview gambar.

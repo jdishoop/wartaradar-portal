@@ -100,4 +100,9 @@ node projects/mock-server/smoke-test.js      # 25 cek kontrak (harus semua PASS)
   `domains/wartaradar.com/public_html/staging`), SSH `u161351316@153.92.13.251:65002`
   dengan key `wartaradar-deploy`. `deploy-website.ps1 -Deploy` sudah diuji ke staging
   (163 file, sha256 cocok); detail di `docs/WEBSITE.md`.
-- Sisa: push repo ke remote GitHub agar CI aktif (remote git sekarang masih lokal).
+- Produksi `https://wartaradar.com/` sudah di-deploy 25 Des 2026 setelah backup plugin
+  custom + tema ke `/home/u161351316/backups/wartaradar-prod-custom-20261225-124659.tar.gz`;
+  verifikasi homepage/REST 200 dan sha256 file kunci cocok.
+- Repo sudah di-push ke `https://github.com/jdishoop/wartaradar-portal` (branch
+  `wartaradar-website`); CI GitHub Actions run pertama sukses (website + android-debug).
+- Sisa: ekstrak uploads ke WordPress lokal untuk preview gambar.

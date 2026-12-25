@@ -144,18 +144,36 @@ Catatan: staging masih memuat plugin non-custom (Hostinger, Wordfence, Two Facto
 WordPress Importer) dan uploads hasil kloning produksi. Script deploy hanya menimpa file
 yang ada di paket; file lama yang dihapus dari repo perlu dihapus manual di server.
 
+### Produksi (sudah di-deploy 25 Des 2026)
+
+- URL: `https://wartaradar.com/` (direktori
+  `/home/u161351316/domains/wartaradar.com/public_html`).
+- Backup plugin custom + tema produksi sebelum deploy:
+  `/home/u161351316/backups/wartaradar-prod-custom-20261225-124659.tar.gz` (1,9 MB,
+  sha256 `bf7c70831a67598a1a8b14cf3f1b64adce6c3ab9b30f4ef5b1402e2932864ccf`).
+- Deploy paket `wartaradar-website-20261225-194703.zip` (163 file) sukses; sha256
+  `wartaradar-media-app.php`, `style.css`, `wartaradar-core.php` di server sama dengan
+  repo; zip remote sudah dihapus; homepage 200, `/app/version` 200, `/reader/posts` 200,
+  19 route REST aktif.
+
+```powershell
+.\scripts\deploy-website.ps1 -Deploy `
+  -SshHost 153.92.13.251 -SshUser u161351316 -SshPort 65002 `
+  -IdentityFile "$env:USERPROFILE\.ssh\id_ed25519_wartaradar" `
+  -RemoteContentDir /home/u161351316/domains/wartaradar.com/public_html/wp-content
+```
+
 ## CI (GitHub Actions)
 
+Repo: `https://github.com/jdishoop/wartaradar-portal` (branch `wartaradar-website`).
 `.github/workflows/ci.yml` berisi dua job:
 
 - **website**: PHP lint 114 file, cek script `.ps1` ASCII-only + parse PowerShell,
   smoke test mock server (25 cek), dan build paket website sebagai artifact.
 - **android-debug**: build APK debug dengan JDK 17 + Gradle wrapper, unggah artifact.
 
-Catatan: remote git saat ini masih lokal (`C:\Users\hp\.local\share\...`), jadi workflow
-baru aktif setelah repo di-push ke GitHub.
+Run pertama setelah push sukses (kedua job hijau).
 
 ## Belum dikerjakan
 
-- Remote GitHub untuk mengaktifkan CI.
 - Ekstrak aset uploads lokal jika preview gambar diperlukan.
