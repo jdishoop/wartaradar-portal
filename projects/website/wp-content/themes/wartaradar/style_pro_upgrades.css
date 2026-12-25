@@ -1,0 +1,184 @@
+
+
+/* =========================================================
+   PRO UPGRADES — 10 FITUR GRATIS UNTUK PROGRAMMER
+   Dibuat oleh KACUNG untuk Tuan Juhadi
+   ========================================================= */
+
+/* --- 1. GAMBAR OPTIMIZATION --- */
+img[loading="lazy"] {
+    transition: opacity 0.3s ease;
+}
+img[loading="lazy"].loaded {
+    opacity: 1;
+}
+
+/* --- 2. VIDEO PLAYER --- */
+.wr-video-container {
+    position: relative;
+    width: 100%;
+    aspect-ratio: 16 / 9;
+    background: linear-gradient(135deg, #0f2b4c 0%, #1e40af 100%);
+    border-radius: 12px;
+    overflow: hidden;
+    cursor: pointer;
+    box-shadow: 0 4px 20px rgba(15, 43, 76, 0.2);
+}
+.wr-video-thumb {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    opacity: 0.85;
+    transition: opacity 0.3s ease, transform 0.3s ease;
+}
+.wr-video-container:hover .wr-video-thumb {
+    opacity: 1;
+    transform: scale(1.03);
+}
+.wr-video-play-btn {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    width: 64px;
+    height: 64px;
+    background: rgba(255, 255, 255, 0.9);
+    border: none;
+    border-radius: 50%;
+    color: #0f2b4c;
+    font-size: 24px;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    transition: all 0.3s ease;
+    box-shadow: 0 4px 15px rgba(0,0,0,0.3);
+}
+.wr-video-play-btn:hover {
+    background: #06b6d4;
+    color: white;
+    transform: translate(-50%, -50%) scale(1.1);
+}
+.wr-native-video video {
+    width: 100%;
+    border-radius: 12px;
+    box-shadow: 0 4px 20px rgba(0,0,0,0.15);
+}
+
+/* --- 3. SHARE BUTTONS --- */
+.wr-share-bar {
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+    padding: 1rem;
+    margin: 1.5rem 0;
+    background: linear-gradient(135deg, #f8fafc 0%, #e0f2fe 100%);
+    border-radius: 12px;
+    border: 1px solid #bfdbfe;
+    flex-wrap: wrap;
+}
+.wr-share-btn {
+    width: 36px;
+    height: 36px;
+    border-radius: 8px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 12px;
+    font-weight: 900;
+    color: white;
+    text-decoration: none;
+    transition: all 0.2s ease;
+    border: none;
+    cursor: pointer;
+}
+.wr-share-btn.wa { background: #25d366; }
+.wr-share-btn.tw { background: #000000; }
+.wr-share-btn.fb { background: #1877f2; }
+.wr-share-btn.tg { background: #0088cc; }
+.wr-share-btn.copy { background: #2563eb; }
+.wr-share-btn:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 4px 12px rgba(0,0,0,0.2);
+}
+
+/* --- 4. NEWSLETTER --- */
+.wr-newsletter-box {
+    margin: 2rem 0;
+    padding: 2rem;
+    background: linear-gradient(135deg, #0f2b4c 0%, #1e40af 100%);
+    border-radius: 16px;
+    color: white;
+}
+.wr-newsletter-box input[type="email"] {
+    width: 100%;
+    padding: 0.75rem 1rem;
+    border-radius: 8px;
+    border: none;
+    margin-bottom: 0.5rem;
+    font-size: 14px;
+}
+.wr-newsletter-box button {
+    width: 100%;
+    padding: 0.75rem;
+    background: linear-gradient(135deg, #06b6d4 0%, #22d3ee 100%);
+    border: none;
+    border-radius: 8px;
+    color: white;
+    font-weight: 900;
+    font-size: 14px;
+    cursor: pointer;
+    transition: all 0.2s ease;
+}
+.wr-newsletter-box button:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 4px 15px rgba(6, 182, 212, 0.4);
+}
+
+/* --- 5. SKIP LINK (Accessibility) --- */
+.skip-link {
+    position: absolute;
+    top: -100%;
+    left: 0;
+    z-index: 9999;
+    padding: 1rem 1.5rem;
+    background: #0f2b4c;
+    color: white;
+    font-weight: 700;
+    text-decoration: none;
+    border-radius: 0 0 8px 0;
+}
+.skip-link:focus {
+    top: 0;
+}
+.sr-only {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    padding: 0;
+    margin: -1px;
+    overflow: hidden;
+    clip: rect(0,0,0,0);
+    white-space: nowrap;
+    border: 0;
+}
+
+/* --- 6. CUSTOM SCROLLBAR (Blue Theme) --- */
+::-webkit-scrollbar { width: 8px; height: 8px; }
+::-webkit-scrollbar-track { background: #f1f5f9; }
+::-webkit-scrollbar-thumb { 
+    background: linear-gradient(to bottom, #0f2b4c, #06b6d4); 
+    border-radius: 4px; 
+}
+::-webkit-scrollbar-thumb:hover { 
+    background: linear-gradient(to bottom, #1e40af, #22d3ee); 
+}
+::selection { background-color: #bfdbfe; color: #0f2b4c; }
+::-moz-selection { background-color: #bfdbfe; color: #0f2b4c; }
+
+/* --- 7. PRINT STYLES --- */
+@media print {
+    .skip-link, .wr-share-bar, .wr-drawer-toggle, footer, nav { display: none !important; }
+    body { background: white !important; color: black !important; }
+    a { color: #0f2b4c !important; }
+}

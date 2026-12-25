@@ -1,0 +1,12 @@
+{
+    "package":  "com.wartaradar.media",
+    "version":  "1.2.1",
+    "version_code":  13,
+    "apk_url":  "https://wartaradar.com/wp-content/uploads/wartaradar-app/WartaRadar-Media-v1.2.1.apk",
+    "notes":  "Build rilis terjadwal: penyesuaian build \u0026 signing dari repo.",
+    "mandatory":  false,
+    "apk_file":  "releases/WartaRadar-Media-v1.2.1.apk",
+    "sha256":  "c2925cd1b8023a827a944f88bf284c901c28d72930f3ad672f6aca50dbaf3ff0",
+    "size_bytes":  314885,
+    "released_at":  "2026-12-25T11:19:41Z"
+}
