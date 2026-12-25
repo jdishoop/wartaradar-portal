@@ -1,0 +1,23 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout android:orientation="vertical" android:paddingLeft="14.0dip" android:paddingTop="9.0dip" android:paddingRight="14.0dip" android:paddingBottom="2.0dip" android:layout_width="fill_parent" android:layout_height="wrap_content"
+  xmlns:android="http://schemas.android.com/apk/res/android">
+    <LinearLayout android:orientation="horizontal" android:background="@drawable/bg_card" android:padding="11.0dip" android:layout_width="fill_parent" android:layout_height="wrap_content" android:elevation="1.0dip">
+        <FrameLayout android:background="@drawable/bg_thumb" android:layout_width="92.0dip" android:layout_height="92.0dip">
+            <ImageView android:id="@id/ivThumb" android:layout_width="fill_parent" android:layout_height="92.0dip" android:scaleType="centerCrop" android:contentDescription="Gambar berita" />
+            <ImageView android:layout_gravity="center" android:id="@id/ivThumbPlaceholder" android:layout_width="38.0dip" android:layout_height="38.0dip" android:src="@drawable/logo_mark" android:contentDescription="@string/app_name" android:alpha="0.55" />
+        </FrameLayout>
+        <LinearLayout android:orientation="vertical" android:layout_width="0.0dip" android:layout_height="wrap_content" android:layout_marginLeft="12.0dip" android:layout_weight="1.0">
+            <TextView android:textSize="15.0sp" android:textStyle="bold" android:textColor="@color/wr_text" android:ellipsize="end" android:id="@id/tvTitle" android:layout_width="fill_parent" android:layout_height="wrap_content" android:maxLines="2" android:lineSpacingExtra="1.0dip" />
+            <TextView android:textSize="12.0sp" android:textColor="@color/wr_muted" android:ellipsize="end" android:id="@id/tvExcerpt" android:layout_width="fill_parent" android:layout_height="wrap_content" android:layout_marginTop="4.0dip" android:maxLines="2" android:lineSpacingExtra="1.0dip" />
+            <LinearLayout android:gravity="center_vertical" android:orientation="horizontal" android:layout_width="fill_parent" android:layout_height="wrap_content" android:layout_marginTop="8.0dip">
+                <TextView android:textSize="10.0sp" android:textStyle="bold" android:textColor="@color/wr_muted" android:id="@id/tvBadge" android:background="@drawable/bg_badge" android:paddingLeft="8.0dip" android:paddingTop="3.0dip" android:paddingRight="8.0dip" android:paddingBottom="3.0dip" android:layout_width="wrap_content" android:layout_height="wrap_content" />
+                <TextView android:textSize="11.0sp" android:textColor="@color/wr_muted" android:ellipsize="end" android:id="@id/tvMeta" android:layout_width="0.0dip" android:layout_height="wrap_content" android:layout_marginLeft="8.0dip" android:maxLines="1" android:layout_weight="1.0" />
+            </LinearLayout>
+        </LinearLayout>
+    </LinearLayout>
+    <LinearLayout android:orientation="horizontal" android:gravity="center_vertical" android:layout_width="fill_parent" android:layout_height="wrap_content" android:layout_marginTop="6.0dip">
+        <TextView android:id="@+id/btnView" android:textSize="11.0sp" android:textStyle="bold" android:textColor="@color/chip_text" android:background="@drawable/bg_chip" android:paddingLeft="12.0dip" android:paddingTop="5.0dip" android:paddingRight="12.0dip" android:paddingBottom="5.0dip" android:clickable="true" android:focusable="true" android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="LIHAT HASIL" />
+        <TextView android:id="@+id/btnEdit" android:textSize="11.0sp" android:textStyle="bold" android:textColor="@color/chip_text" android:background="@drawable/bg_chip" android:paddingLeft="12.0dip" android:paddingTop="5.0dip" android:paddingRight="12.0dip" android:paddingBottom="5.0dip" android:clickable="true" android:focusable="true" android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="EDIT" />
+        <TextView android:id="@+id/btnDelete" android:textSize="11.0sp" android:textStyle="bold" android:textColor="@color/wr_danger" android:background="@drawable/bg_chip" android:paddingLeft="12.0dip" android:paddingTop="5.0dip" android:paddingRight="12.0dip" android:paddingBottom="5.0dip" android:clickable="true" android:focusable="true" android:visibility="gone" android:layout_marginLeft="8.0dip" android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="HAPUS" />
+    </LinearLayout>
+</LinearLayout>

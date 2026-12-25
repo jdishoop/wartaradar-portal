@@ -1,0 +1,55 @@
+<?xml version="1.0" encoding="utf-8"?>
+<FrameLayout android:background="@color/wr_bg" android:layout_width="fill_parent" android:layout_height="fill_parent"
+  xmlns:android="http://schemas.android.com/apk/res/android">
+    <LinearLayout android:orientation="vertical" android:layout_width="fill_parent" android:layout_height="fill_parent">
+        <LinearLayout android:gravity="center_vertical" android:orientation="horizontal" android:background="@drawable/bg_header" android:paddingLeft="8.0dip" android:paddingTop="36.0dip" android:paddingRight="14.0dip" android:paddingBottom="10.0dip" android:layout_width="fill_parent" android:layout_height="wrap_content">
+            <ImageButton android:id="@id/btnBack" android:background="@drawable/bg_topbar_button" android:padding="10.0dip" android:layout_width="42.0dip" android:layout_height="42.0dip" android:src="@drawable/ic_back" android:scaleType="fitCenter" android:contentDescription="Kembali" />
+            <LinearLayout android:orientation="vertical" android:layout_width="0.0dip" android:layout_height="wrap_content" android:layout_marginLeft="8.0dip" android:layout_weight="1.0">
+                <TextView android:textSize="18.0sp" android:textStyle="bold" android:textColor="@color/white" android:id="@id/tvEditorTitle" android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="@string/title_new_post" />
+                <TextView android:textSize="11.0sp" android:textColor="#ffcfe6ff" android:id="@id/tvEditorSubtitle" android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginTop="1.0dip" android:text="Artikel baru" />
+            </LinearLayout>
+        </LinearLayout>
+        <ScrollView android:clipToPadding="false" android:layout_width="fill_parent" android:layout_height="0.0dip" android:fillViewport="true" android:layout_weight="1.0">
+            <LinearLayout android:orientation="vertical" android:paddingLeft="16.0dip" android:paddingTop="2.0dip" android:paddingRight="16.0dip" android:paddingBottom="32.0dip" android:layout_width="fill_parent" android:layout_height="wrap_content">
+                <TextView android:text="@string/label_title" style="@style/InputLabel" />
+                <EditText android:id="@id/etTitle" android:hint="@string/hint_title" android:inputType="textCapSentences" android:autofillHints="" style="@style/InputField" />
+                <TextView android:text="RINGKASAN (OPSIONAL)" style="@style/InputLabel" />
+                <EditText android:id="@id/etExcerpt" android:hint="@string/hint_excerpt" android:maxLines="3" android:singleLine="false" android:inputType="textCapSentences|textMultiLine" android:autofillHints="" style="@style/InputField" />
+                <TextView android:text="ISI BERITA" style="@style/InputLabel" />
+                <EditText android:gravity="start|center|top" android:id="@id/etContent" android:minHeight="220.0dip" android:hint="@string/hint_content" android:singleLine="false" android:lineSpacingExtra="4.0dip" android:inputType="textCapSentences|textMultiLine" android:autofillHints="" style="@style/InputField" />
+                <TextView android:textSize="11.0sp" android:textColor="@color/wr_muted" android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginTop="6.0dip" android:text="Boleh menulis teks biasa atau HTML (tag &lt;p>, &lt;strong>, &lt;img>, dll)." />
+                <Button android:textSize="12.0sp" android:id="@id/btnInsertImage" android:layout_width="wrap_content" android:layout_height="44.0dip" android:layout_marginTop="10.0dip" android:text="+  Sisipkan Gambar ke Konten" style="@style/SecondaryButton" />
+                <TextView android:text="@string/label_categories" style="@style/InputLabel" />
+                <GridLayout android:orientation="horizontal" android:id="@id/gridCategories" android:layout_width="fill_parent" android:layout_height="wrap_content" android:columnCount="2" />
+                <TextView android:textSize="12.0sp" android:textColor="@color/wr_muted" android:id="@id/tvCategoryHint" android:layout_width="fill_parent" android:layout_height="wrap_content" android:text="Memuat kategori…" />
+                <TextView android:text="@string/label_featured" style="@style/InputLabel" />
+                <LinearLayout android:gravity="top" android:orientation="horizontal" android:layout_width="fill_parent" android:layout_height="wrap_content">
+                    <FrameLayout android:background="@drawable/bg_thumb" android:layout_width="96.0dip" android:layout_height="96.0dip">
+                        <ImageView android:id="@id/ivFeatured" android:layout_width="fill_parent" android:layout_height="fill_parent" android:scaleType="centerCrop" android:contentDescription="Gambar utama" />
+                        <ImageView android:layout_gravity="center" android:id="@id/ivFeaturedPlaceholder" android:layout_width="38.0dip" android:layout_height="38.0dip" android:src="@drawable/logo_mark" android:contentDescription="@string/app_name" android:alpha="0.55" />
+                    </FrameLayout>
+                    <LinearLayout android:orientation="vertical" android:layout_width="0.0dip" android:layout_height="wrap_content" android:layout_marginLeft="12.0dip" android:layout_weight="1.0">
+                        <Button android:textSize="13.0sp" android:id="@id/btnPickFeatured" android:layout_width="fill_parent" android:layout_height="44.0dip" android:text="Pilih Gambar Utama" style="@style/SecondaryButton" />
+                        <Button android:textSize="12.0sp" android:textColor="@color/wr_danger" android:id="@id/btnRemoveFeatured" android:visibility="gone" android:layout_width="fill_parent" android:layout_height="40.0dip" android:layout_marginTop="7.0dip" android:text="Hapus Gambar" style="@style/SecondaryButton" />
+                    </LinearLayout>
+                </LinearLayout>
+                <TextView android:textSize="11.0sp" android:textColor="@color/wr_muted" android:id="@id/tvImageStatus" android:layout_width="fill_parent" android:layout_height="wrap_content" android:layout_marginTop="7.0dip" android:text="Belum ada gambar utama." />
+                <TextView android:text="@string/label_status" style="@style/InputLabel" />
+                <RadioGroup android:orientation="vertical" android:id="@id/rgStatus" android:background="@drawable/bg_card" android:padding="10.0dip" android:layout_width="fill_parent" android:layout_height="wrap_content">
+                    <RadioButton android:textSize="14.0sp" android:textColor="@color/wr_text" android:id="@id/rbDraft" android:layout_width="fill_parent" android:layout_height="wrap_content" android:checked="true" android:text="Draft — simpan tanpa menerbitkan" android:buttonTint="@color/wr_blue" />
+                    <RadioButton android:textSize="14.0sp" android:textColor="@color/wr_text" android:id="@id/rbPending" android:layout_width="fill_parent" android:layout_height="wrap_content" android:text="Menunggu Review — kirim ke editor" android:buttonTint="@color/wr_blue" />
+                    <RadioButton android:textSize="14.0sp" android:textColor="@color/wr_text" android:id="@id/rbPublish" android:layout_width="fill_parent" android:layout_height="wrap_content" android:text="Terbit — langsung tayang di situs" android:buttonTint="@color/wr_blue" />
+                </RadioGroup>
+                <TextView android:textSize="11.0sp" android:textColor="@color/wr_warn" android:id="@id/tvPublishNote" android:visibility="gone" android:layout_width="fill_parent" android:layout_height="wrap_content" android:layout_marginTop="6.0dip" android:text="Akun Anda belum berwenang menerbitkan langsung. Anda bisa menyimpan draft atau mengajukan review." android:lineSpacingExtra="2.0dip" />
+                <Button android:id="@id/btnSave" android:layout_marginTop="22.0dip" android:text="@string/btn_save" style="@style/PrimaryButton" />
+        <Button android:id="@id/btnPreview" android:textSize="12.0sp" android:layout_marginTop="8.0dip" android:text="Lihat Hasil" style="@style/SecondaryButton" />
+        <Button android:id="@id/btnClearText" android:textSize="12.0sp" android:textColor="@color/wr_danger" android:layout_marginTop="7.0dip" android:text="Bersihkan Teks" style="@style/SecondaryButton" />
+                <TextView android:textSize="11.0sp" android:textColor="@color/wr_muted" android:gravity="center" android:layout_width="fill_parent" android:layout_height="wrap_content" android:layout_marginTop="10.0dip" android:text="Isi berita Anda akan disimpan ke situs WartaRadar melalui koneksi aman." />
+            </LinearLayout>
+        </ScrollView>
+    </LinearLayout>
+    <LinearLayout android:gravity="center" android:orientation="vertical" android:id="@id/progressOverlay" android:background="#990f2b4c" android:focusable="true" android:visibility="gone" android:clickable="true" android:layout_width="fill_parent" android:layout_height="fill_parent">
+        <ProgressBar android:layout_width="42.0dip" android:layout_height="42.0dip" />
+        <TextView android:textSize="13.0sp" android:textColor="@color/white" android:id="@id/tvProgress" android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginTop="12.0dip" android:text="Menyimpan…" />
+    </LinearLayout>
+</FrameLayout>

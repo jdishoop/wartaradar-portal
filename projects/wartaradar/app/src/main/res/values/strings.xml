@@ -1,0 +1,28 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">WartaRadar Media</string>
+    <string name="app_tagline">Tulis berita WartaRadar dari mana saja</string>
+    <string name="btn_login">Masuk</string>
+    <string name="btn_logout">Keluar</string>
+    <string name="btn_new_post">+ Tulis Berita</string>
+    <string name="btn_save">Simpan Artikel</string>
+    <string name="default_server">https://wartaradar.com</string>
+    <string name="hint_content">Tulis isi berita di sini…</string>
+    <string name="hint_excerpt">Ringkasan singkat (opsional)</string>
+    <string name="hint_password">Password</string>
+    <string name="hint_search">Cari judul berita…</string>
+    <string name="hint_server">Alamat situs</string>
+    <string name="hint_title">Judul berita</string>
+    <string name="hint_username">Username atau email</string>
+    <string name="label_categories">KATEGORI</string>
+    <string name="label_content">ISI BERITA</string>
+    <string name="label_excerpt">RINGKASAN</string>
+    <string name="label_featured">GAMBAR UTAMA</string>
+    <string name="label_status">STATUS TERBIT</string>
+    <string name="label_title">JUDUL BERITA</string>
+    <string name="login_subtitle">Gunakan akun WordPress WartaRadar Anda untuk mulai menulis berita.</string>
+    <string name="login_title">Masuk Redaksi</string>
+    <string name="title_edit_post">Edit Berita</string>
+    <string name="title_new_post">Tulis Berita</string>
+    <string name="title_posts">Daftar Berita</string>
+</resources>

@@ -1,0 +1,23 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <color name="black">#ff000000</color>
+    <color name="transparent">#00000000</color>
+    <color name="white">#ffffffff</color>
+    <color name="wr_bg">#fff4f7fb</color>
+    <color name="wr_black">#ff111111</color>
+    <color name="wr_blue">#ff0057b8</color>
+    <color name="wr_blue_accent">#ff55a8e8</color>
+    <color name="wr_blue_dark">#ff003b7a</color>
+    <color name="wr_blue_light">#ffeaf3fb</color>
+    <color name="wr_border">#ffdce7f3</color>
+    <color name="wr_card">#ffffffff</color>
+    <color name="wr_danger">#ffc62828</color>
+    <color name="wr_danger_bg">#fffdecec</color>
+    <color name="wr_muted">#ff64748b</color>
+    <color name="wr_navy">#ff0f2b4c</color>
+    <color name="wr_success">#ff16794a</color>
+    <color name="wr_success_bg">#ffe7f6ee</color>
+    <color name="wr_text">#ff16202c</color>
+    <color name="wr_warn">#ffb45309</color>
+    <color name="wr_warn_bg">#fffff4e5</color>
+</resources>

@@ -1,0 +1,27 @@
+<?xml version="1.0" encoding="utf-8"?>
+<ScrollView android:background="@color/wr_bg" android:layout_width="fill_parent" android:layout_height="fill_parent" android:fillViewport="true"
+  xmlns:android="http://schemas.android.com/apk/res/android">
+    <LinearLayout android:orientation="vertical" android:layout_width="fill_parent" android:layout_height="wrap_content">
+        <LinearLayout android:gravity="center_horizontal" android:orientation="vertical" android:background="@drawable/bg_header" android:paddingTop="46.0dip" android:layout_width="fill_parent" android:layout_height="250.0dip">
+            <ImageView android:layout_width="82.0dip" android:layout_height="82.0dip" android:src="@drawable/logo_mark" android:contentDescription="@string/app_name" />
+            <TextView android:textSize="25.0sp" android:textStyle="bold" android:textColor="@color/white" android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginTop="12.0dip" android:text="WARTA RADAR" android:letterSpacing="0.14" />
+            <TextView android:textSize="11.0sp" android:textStyle="bold" android:textColor="#ffbfe0ff" android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginTop="2.0dip" android:text="MEDIA  APP" android:letterSpacing="0.32" />
+            <TextView android:textSize="12.0sp" android:textColor="#ffdcebff" android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginTop="10.0dip" android:text="@string/app_tagline" />
+        </LinearLayout>
+        <LinearLayout android:orientation="vertical" android:background="@drawable/bg_card" android:padding="22.0dip" android:layout_width="fill_parent" android:layout_height="wrap_content" android:layout_marginLeft="18.0dip" android:layout_marginTop="18.0dip" android:layout_marginRight="18.0dip" android:layout_marginBottom="24.0dip" android:elevation="2.0dip">
+            <TextView android:textSize="21.0sp" android:textStyle="bold" android:textColor="@color/wr_navy" android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="@string/login_title" />
+            <TextView android:textSize="13.0sp" android:textColor="@color/wr_muted" android:layout_width="fill_parent" android:layout_height="wrap_content" android:layout_marginTop="6.0dip" android:text="@string/login_subtitle" android:lineSpacingExtra="3.0dip" />
+            <TextView android:text="USERNAME ATAU EMAIL" style="@style/InputLabel" />
+            <EditText android:id="@id/etUsername" android:hint="@string/hint_username" android:inputType="textEmailAddress" android:imeOptions="actionNext" android:autofillHints="username" style="@style/InputField" />
+            <TextView android:text="PASSWORD" style="@style/InputLabel" />
+            <EditText android:id="@id/etPassword" android:hint="@string/hint_password" android:inputType="textPassword" android:imeOptions="actionDone" android:autofillHints="password" style="@style/InputField" />
+            <TextView android:text="ALAMAT SITUS" style="@style/InputLabel" />
+            <EditText android:id="@id/etServer" android:text="@string/default_server" android:hint="@string/hint_server" android:inputType="textUri" android:autofillHints="" style="@style/InputField" />
+            <TextView android:textSize="11.0sp" android:textColor="@color/wr_muted" android:layout_width="fill_parent" android:layout_height="wrap_content" android:layout_marginTop="6.0dip" android:text="Contoh: https://wartaradar.com (tanpa garis miring di akhir)" />
+            <Button android:id="@id/btnLogin" android:layout_marginTop="22.0dip" android:text="@string/btn_login" style="@style/PrimaryButton" />
+            <ProgressBar android:layout_gravity="center_horizontal" android:id="@id/progressLogin" android:visibility="gone" android:layout_width="32.0dip" android:layout_height="32.0dip" android:layout_marginTop="12.0dip" />
+            <TextView android:textSize="13.0sp" android:textColor="@color/wr_danger" android:gravity="center" android:id="@id/tvLoginError" android:visibility="gone" android:layout_width="fill_parent" android:layout_height="wrap_content" android:layout_marginTop="10.0dip" />
+        </LinearLayout>
+        <TextView android:textSize="11.0sp" android:textColor="@color/wr_muted" android:gravity="center" android:layout_width="fill_parent" android:layout_height="wrap_content" android:layout_marginLeft="24.0dip" android:layout_marginRight="24.0dip" android:layout_marginBottom="24.0dip" android:text="Login aman menggunakan token perangkat (berlaku 90 hari).\nTidak menyimpan password Anda di perangkat." android:lineSpacingExtra="2.0dip" />
+    </LinearLayout>
+</ScrollView>

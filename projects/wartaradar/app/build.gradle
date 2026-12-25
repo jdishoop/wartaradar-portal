@@ -1,0 +1,62 @@
+plugins {
+    id 'com.android.application'
+}
+
+// Konfigurasi signing rilis dibaca dari keystore.properties (tidak di-commit).
+// Buat file keystore.properties di folder projects/wartaradar/ berisi:
+//   storeFile=C:/Users/<user>/.wartaradar/wartaradar-release.jks
+//   storePassword=...
+//   keyAlias=wartaradar
+//   keyPassword=...
+def keystorePropertiesFile = rootProject.file('keystore.properties')
+def keystoreProperties = new Properties()
+def hasReleaseKeystore = keystorePropertiesFile.exists()
+if (hasReleaseKeystore) {
+    keystorePropertiesFile.withInputStream { keystoreProperties.load(it) }
+}
+
+android {
+    namespace 'com.wartaradar.media'
+    compileSdk 34
+
+    defaultConfig {
+        applicationId "com.wartaradar.media"
+        minSdk 24
+        targetSdk 34
+        versionCode 13
+        versionName "1.2.1"
+    }
+
+    signingConfigs {
+        release {
+            if (hasReleaseKeystore) {
+                storeFile file(keystoreProperties['storeFile'])
+                storePassword keystoreProperties['storePassword']
+                keyAlias keystoreProperties['keyAlias']
+                keyPassword keystoreProperties['keyPassword']
+            }
+        }
+    }
+
+    buildTypes {
+        release {
+            if (hasReleaseKeystore) {
+                signingConfig signingConfigs.release
+            }
+            minifyEnabled false
+            proguardFiles getDefaultProguardFile('proguard-android-optimize.txt'), 'proguard-rules.pro'
+        }
+    }
+
+    compileOptions {
+        sourceCompatibility JavaVersion.VERSION_17
+        targetCompatibility JavaVersion.VERSION_17
+    }
+
+    buildFeatures {
+        buildConfig true
+    }
+}
+
+// No third-party dependencies: the app uses the Android framework and the
+// WartaRadar Media App REST API (wartaradar/v1).

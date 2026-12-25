@@ -1,0 +1,17 @@
+<?xml version="1.0" encoding="utf-8"?>
+<ScrollView android:background="@color/wr_bg" android:layout_width="fill_parent" android:layout_height="fill_parent" android:fillViewport="true"
+  xmlns:android="http://schemas.android.com/apk/res/android">
+    <LinearLayout android:orientation="vertical" android:padding="18.0dip" android:layout_width="fill_parent" android:layout_height="wrap_content">
+        <TextView android:textSize="24.0sp" android:textStyle="bold" android:textColor="@color/wr_text" android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="Posting Podcast" />
+        <EditText android:textColor="@color/wr_text" android:textColorHint="@color/wr_muted" android:id="@id/etPodcastTitle" android:layout_width="fill_parent" android:layout_height="wrap_content" android:layout_marginTop="20.0dip" android:hint="Judul episode" android:inputType="textCapSentences" />
+        <EditText android:textColor="@color/wr_text" android:textColorHint="@color/wr_muted" android:gravity="top" android:id="@id/etPodcastDescription" android:layout_width="fill_parent" android:layout_height="110.0dip" android:hint="Deskripsi podcast" android:inputType="textCapSentences|textMultiLine" />
+        <TextView android:textColor="@color/wr_muted" android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginTop="12.0dip" android:text="Jenis media" />
+        <Spinner android:id="@id/spPodcastType" android:layout_width="fill_parent" android:layout_height="48.0dip" />
+        <EditText android:textColor="@color/wr_text" android:textColorHint="@color/wr_muted" android:id="@id/etPodcastUrl" android:layout_width="fill_parent" android:layout_height="wrap_content" android:layout_marginTop="8.0dip" android:hint="URL file langsung MP3 / MP4" android:inputType="textUri" />
+        <TextView android:textColor="@color/wr_muted" android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginTop="12.0dip" android:text="Serial podcast" />
+        <Spinner android:id="@id/spPodcastSeries" android:layout_width="fill_parent" android:layout_height="48.0dip" />
+        <EditText android:textColor="@color/wr_text" android:textColorHint="@color/wr_muted" android:id="@id/etPodcastSeriesName" android:layout_width="fill_parent" android:layout_height="wrap_content" android:hint="Nama serial baru" android:inputType="textCapSentences" />
+        <TextView android:textSize="12.0sp" android:textColor="@color/wr_muted" android:id="@id/tvPodcastStatus" android:layout_width="fill_parent" android:layout_height="wrap_content" android:layout_marginTop="12.0dip" />
+        <Button android:textColor="@color/white" android:id="@id/btnSavePodcast" android:background="@drawable/bg_button_primary" android:layout_width="fill_parent" android:layout_height="52.0dip" android:layout_marginTop="18.0dip" android:text="Simpan Podcast" android:textAllCaps="false" />
+    </LinearLayout>
+</ScrollView>
