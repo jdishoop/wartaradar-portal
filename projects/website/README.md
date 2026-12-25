@@ -85,4 +85,5 @@ Panduan parameter, staging & produksi ada di `docs\WEBSITE.md`. CI ada di
 - Staging: `https://staging.wartaradar.com/` - aktif & sudah di-deploy.
 - Produksi: `https://wartaradar.com/` - sudah di-deploy 25 Des 2026 setelah backup
   plugin/tema live di `/home/u161351316/backups/`.
-- Belum: ekstrak uploads ke WordPress lokal untuk preview gambar.
+- WordPress lokal: uploads sudah diekstrak (2.888 file, 648,8 MB) sehingga gambar dan
+  APK v1.2.0 tampil di `http://localhost`.

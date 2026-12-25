@@ -105,4 +105,7 @@ node projects/mock-server/smoke-test.js      # 25 cek kontrak (harus semua PASS)
   verifikasi homepage/REST 200 dan sha256 file kunci cocok.
 - Repo sudah di-push ke `https://github.com/jdishoop/wartaradar-portal` (branch
   `wartaradar-website`); CI GitHub Actions run pertama sukses (website + android-debug).
-- Sisa: ekstrak uploads ke WordPress lokal untuk preview gambar.
+- Uploads WordPress lokal sudah diekstrak dari arsip backup 25 Des 2026 (2.888 file,
+  648,8 MB, termasuk APK v1.2.0); gambar & APK di `http://localhost` -> 200. Script
+  `setup-website-local.ps1` punya opsi `-WithUploads` untuk ekstrak ulang.
+- Semua langkah Fase 2 selesai.

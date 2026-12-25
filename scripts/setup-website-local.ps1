@@ -14,7 +14,8 @@ param(
     [string]$AdminPass = 'local123',
     [string]$AdminEmail = 'localadmin@wartaradar.local',
     [switch]$ResetDb,
-    [switch]$SyncOnly
+    [switch]$SyncOnly,
+    [switch]$WithUploads
 )
 
 # Provision WordPress lokal WartaRadar dari backup + source di repo.
@@ -225,10 +226,32 @@ require __DIR__ . '/index.php';
     Set-Content -LiteralPath (Join-Path $SitePath 'router.php') -Value $router -Encoding ASCII
 }
 
+function Expand-UploadsFromBackup {
+    $uploadsDir = Join-Path $SitePath 'wp-content\uploads'
+    New-Item -ItemType Directory -Force -Path $uploadsDir | Out-Null
+    $existing = Get-ChildItem -LiteralPath $uploadsDir -Recurse -File -Force -ErrorAction SilentlyContinue | Select-Object -First 1
+    if ($existing) {
+        Write-Host '[wp] Uploads lokal sudah ada (lewati ekstrak).'
+        return
+    }
+    $tarBackup = Get-ChildItem -LiteralPath $BackupDir -Filter '*.tar.gz' -File -ErrorAction SilentlyContinue |
+        Sort-Object LastWriteTime -Descending | Select-Object -First 1
+    if (-not $tarBackup) {
+        Write-Host '[wp] Arsip .tar.gz tidak ditemukan; uploads dilewati.'
+        return
+    }
+    Write-Host "[wp] Mengekstrak uploads dari $($tarBackup.Name) ..."
+    & tar.exe -xf $tarBackup.FullName -C $SitePath --strip-components=4 './domains/wartaradar.com/public_html/wp-content/uploads'
+    if ($LASTEXITCODE -ne 0) { throw "Gagal mengekstrak uploads (exit $LASTEXITCODE)" }
+    $count = (Get-ChildItem -LiteralPath $uploadsDir -Recurse -File -Force -ErrorAction SilentlyContinue | Measure-Object).Count
+    Write-Host "[wp] Uploads diekstrak: $count file."
+}
+
 New-Item -ItemType Directory -Force -Path $SitePath | Out-Null
 
 if ($SyncOnly) {
     Sync-WebsiteSource
+    if ($WithUploads) { Expand-UploadsFromBackup }
     Write-Host "[ok] Source plugin & tema disinkronkan ke $SitePath"
     exit 0
 }
@@ -258,6 +281,7 @@ if (-not (Test-Path -LiteralPath $wpConfig)) {
 
 Sync-WebsiteSource
 Write-Host '[wp] Source plugin & tema WartaRadar disalin ke wp-content.'
+if ($WithUploads) { Expand-UploadsFromBackup }
 
 Start-MySqlIfNeeded
 
