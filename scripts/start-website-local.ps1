@@ -1,6 +1,6 @@
 param(
     [string]$SitePath = 'C:\laragon\www\wartaradar.local',
-    [string]$SiteUrl = 'http://127.0.0.1:8080',
+    [string]$SiteUrl = 'http://localhost',
     [string]$LaragonRoot = 'C:\laragon',
     [int]$DbPort = 3306,
     [switch]$Stop
