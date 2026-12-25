@@ -61,12 +61,40 @@ Aplikasi memanggil `GET /wp-json/wartaradar/v1/app/version` dan membaca field:
 `UpdateManager.java` sekarang membandingkan `version_code` server dengan
 `BuildConfig.VERSION_CODE` aplikasi terpasang (bukan angka tetap).
 
-Langkah di server (masih manual, Fase 2 akan diotomasi):
+### Deploy rilis APK ke server (otomatis)
 
-1. Unggah `releases/WartaRadar-Media-v<versi>.apk` ke
-   `wp-content/uploads/wartaradar-app/` (atau hosting APK lain lalu ubah `-ApkBaseUrl`).
-2. Pastikan endpoint `/app/version` di plugin WordPress mengembalikan data yang
-   sama dengan `releases/app-update.json` (tanpa field tambahan `apk_file`/`sha256`/`size_bytes`/`released_at`).
+Setelah `release-app.ps1` membuat APK + manifest `releases/app-update.json`:
+
+```powershell
+# validasi manifest + APK saja (tanpa menyentuh server)
+.\scripts\deploy-app.ps1
+
+# deploy ke staging
+.\scripts\deploy-app.ps1 -Deploy -SshHost 153.92.13.251 -SshUser u161351316 `
+  -IdentityFile C:\Users\hp\.ssh\id_ed25519_wartaradar `
+  -RemoteContentDir /home/u161351316/domains/wartaradar.com/public_html/staging/wp-content `
+  -ApkUrl https://staging.wartaradar.com/wp-content/uploads/wartaradar-app/WartaRadar-Media-v1.2.1.apk `
+  -VerifyUrl https://staging.wartaradar.com/wp-json/wartaradar/v1/app/version
+
+# deploy ke produksi
+.\scripts\deploy-app.ps1 -Deploy -SshHost 153.92.13.251 -SshUser u161351316 `
+  -IdentityFile C:\Users\hp\.ssh\id_ed25519_wartaradar `
+  -RemoteContentDir /home/u161351316/domains/wartaradar.com/public_html/wp-content `
+  -VerifyUrl https://wartaradar.com/wp-json/wartaradar/v1/app/version
+```
+
+Yang dilakukan `deploy-app.ps1`:
+
+1. Validasi manifest & APK lokal (sha256, ukuran, nama file di `apk_url`).
+2. Upload APK via `scp` ke `<wp-content>/uploads/wartaradar-app/` di server.
+3. Verifikasi sha256 APK remote.
+4. Update opsi WordPress via `wp-cli`: `wartaradar_app_version_name`,
+   `wartaradar_app_version_code`, `wartaradar_app_apk_url`,
+   `wartaradar_app_update_notes`, `wartaradar_app_update_mandatory`.
+5. Verifikasi endpoint `/app/version` bila `-VerifyUrl` diberikan.
+
+Tanpa `-Deploy` script hanya validasi (aman). `-ApkUrl` dipakai untuk override URL
+(mis. staging). Kredensial SSH tidak disimpan di repo.
 
 ## Uji lokal dengan mock server
 
@@ -108,4 +136,8 @@ node projects/mock-server/smoke-test.js      # 25 cek kontrak (harus semua PASS)
 - Uploads WordPress lokal sudah diekstrak dari arsip backup 25 Des 2026 (2.888 file,
   648,8 MB, termasuk APK v1.2.0); gambar & APK di `http://localhost` -> 200. Script
   `setup-website-local.ps1` punya opsi `-WithUploads` untuk ekstrak ulang.
+- Deploy rilis APK otomatis via `scripts/deploy-app.ps1` (validasi manifest + APK,
+  upload scp, update opsi WordPress via wp-cli, verifikasi `/app/version`). Sudah diuji
+  ke staging dengan v1.2.1 (version_code 13): APK staging 200, sha256 cocok. Produksi
+  masih melayani v1.2.0 (version_code 12) sampai v1.2.1 dipublikasikan.
 - Semua langkah Fase 2 selesai.

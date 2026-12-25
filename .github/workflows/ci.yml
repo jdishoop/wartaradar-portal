@@ -62,6 +62,9 @@ jobs:
       - name: Package website (dry run)
         run: pwsh -NoProfile -File scripts/deploy-website.ps1
 
+      - name: Validate app release manifest (dry run)
+        run: pwsh -NoProfile -File scripts/deploy-app.ps1
+
       - name: Upload website package artifact
         uses: actions/upload-artifact@v4
         with:
